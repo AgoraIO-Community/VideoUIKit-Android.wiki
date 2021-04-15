@@ -13,7 +13,7 @@ From here, place the view in your Activity. In this example it is going to fill 
 ```kotlin
 this.addContentView(
   agView,
-	FrameLayout.LayoutParams(
+  FrameLayout.LayoutParams(
     FrameLayout.LayoutParams.MATCH_PARENT,
     FrameLayout.LayoutParams.MATCH_PARENT
   )
