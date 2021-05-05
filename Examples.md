@@ -25,3 +25,25 @@ Then finally, join a channel, and let AgoraVideoViewer figure everything else ou
 ```kotlin
 agView.join("test")
 ```
+
+# Setting Custom Properties
+
+This is an example of a few properties being assigned, and then applied to Agora UIKit:
+
+```kotlin
+var agSettings = AgoraSettings()
+// Change the colour of the mic flag to red
+agoraSettings.colors.micFlag = Color.RED
+// Change the default builtin buttons to mic, then camera toggles
+agSettings.enabledButtons = mutableSetOf(
+  AgoraSettings.BuiltinButton.MIC, AgoraSettings.BuiltinButton.CAMERA
+)
+// Set the token server URL, for automatic fetching of tokens
+agSettings.tokenURL = "https://example.com/agoraToken"
+
+val agoraView = AgoraVideoViewer(
+  this,
+  AgoraConnectionData("app-id-here"), 
+  agSettings
+)
+```
