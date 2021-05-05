@@ -1,4 +1,4 @@
-## Adding Video Streaming to your App
+# Adding Video Streaming to your App
 
 In this module, the main class type is AgoraVideoViewer. To create a basic instance of this class you only need your Agora App ID ready.
 
