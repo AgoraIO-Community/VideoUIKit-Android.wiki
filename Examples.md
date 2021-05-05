@@ -101,7 +101,7 @@ agoraSettings.extraButtons = mutableListOf(extraButton)
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/button-layout.png?token=AHKSCQMC34IR2TW2LBRTMLLASJKHS" alt="Agora Android UIKit Button Layout"/>
+  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/button-layout.png?token=AHKSCQOTPGBEXBFTHYTMEWTATPB7U" alt="Agora Android UIKit Button Layout"/>
 </p>
 
 This code adds a button with an image of Star `android.R.drawable.star_off`. It is added to the end of the button collection, adopting the same style as the other buttons in the collection.
@@ -125,7 +125,7 @@ return agoraSettings
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/extra-button.gif?token=AHKSCQLFGDT4JLE54PXEX2LASJKOE" alt="Click Action on a Button"/>
+  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/extra-button.gif?token=AHKSCQJBQ3ZLDH2O5MQLD7TATPB4G" alt="Click Action on a Button"/>
 </p>
 
 
