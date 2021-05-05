@@ -48,7 +48,7 @@ val agoraView = AgoraVideoViewer(
 )
 ```
 
-## Choosing the Button Set
+# Choosing the Button Set
 
 By default, all the buttons are added (enable/disable camera, switch camera, mute/unmute microphone). The set of buttons is created using the parameter `enabledButtons`. enabledButtons is an OptionSet, a type that is explained by NSHipster here.
 
@@ -84,7 +84,7 @@ this.addContentView(agView, set)
 agView!!.join("test")
 ```
 
-## Adding More Buttons with AgoraVideoViewerDelegate
+# Adding More Buttons with AgoraVideoViewerDelegate
 
 You may want to add your own buttons to the [enabledButtons](https://agoraio-community.github.io/Android-UIKit/agorauikit_android/io.agora.agorauikit_android/-agora-settings/index.html#1954282610%2FProperties%2F1925666028). You can use the delegate method extraButtons for that. To use extraButtons, you must set a delegate to the AgoraVideoViewer. Thereis a parameter for this in the AgoraVideoViewer initialiser.
 
@@ -131,7 +131,7 @@ return agoraSettings
 
 Since the buttons are being added to a set of existing buttons,I advise not to try to customise these buttons too much, to avoid the risk of the design falling apart. If you wish to add completely custom buttons, the best way is to add them on top of the AgoraVideoViewer object and set the enabledButtons setting to an empty set.
 
-## Selecting a Default Layout
+# Selecting a Default Layout
 
 You may want to style your video view in a form of Grid or Floating. You can use the Style method for that. To use a Grid layout, you must set a style to the AgoraVideoViewer class. 
 
@@ -151,7 +151,7 @@ agView = AgoraVideoViewer(
 agView!!.style = AgoraVideoViewer.Style.FLOATING
 ```
 
-## AgoraSingleVideoView
+# AgoraSingleVideoView
 
 As well as displaying all the video views together, you may want to place and organise them independently, this is possible with AgoraSingleVideoView.
 
