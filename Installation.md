@@ -21,7 +21,7 @@ Sync your gradle files, then the module should be installed and ready to use.
 
 After adding the UIKit to your project, add all the relevant permissions to your `AndroidManifest.xml` file.
 
-```
+```xml
 <manifest>
     ...
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
