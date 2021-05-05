@@ -47,3 +47,124 @@ val agoraView = AgoraVideoViewer(
   agSettings
 )
 ```
+
+## Choosing the Button Set
+
+By default, all the buttons are added (enable/disable camera, switch camera, mute/unmute microphone). The set of buttons is created using the parameter `enabledButtons`. enabledButtons is an OptionSet, a type that is explained by NSHipster here.
+
+If you want to show only the button to enable and disable the camera, you could set enabledButtons like this:
+
+```kotlin
+val agoraSettings = AgoraSettings()
+agoraSettings.enabledButtons = mutableSetOf(AgoraSettings.BuiltinButton.CAMERA)
+```
+
+Or if you want to show the camera, microphone, and switch camera button
+
+```kotlin
+val agoraSettings = AgoraSettings()
+agoraSettings.enabledButtons = mutableSetOf(
+  AgoraSettings.BuiltinButton.CAMERA,
+  AgoraSettings.BuiltinButton.MIC,
+  AgoraSettings.BuiltinButton.FLIP
+)
+```
+
+Then apply these settings using the AgoraVideoViewer initialiser:
+
+```kotlin
+agView = AgoraVideoViewer(
+  this, AgoraConnectionData("app-id"),
+  agoraSettings=this.settingsWithEnabledButtons()
+)
+  
+val set = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+this.addContentView(agView, set)
+
+agView!!.join("test")
+```
+
+## Adding More Buttons with AgoraVideoViewerDelegate
+
+You may want to add your own buttons to the [enabledButtons](https://agoraio-community.github.io/Android-UIKit/agorauikit_android/io.agora.agorauikit_android/-agora-settings/index.html#1954282610%2FProperties%2F1925666028). You can use the delegate method extraButtons for that. To use extraButtons, you must set a delegate to the AgoraVideoViewer. Thereis a parameter for this in the AgoraVideoViewer initialiser.
+
+An example implementation of extraButtons might look like this:
+
+```kotlin
+val agoraSettings = AgoraSettings()
+
+val extraButton = AgoraButton(this)
+extraButton.setImageResource(android.R.drawable.star_off)
+
+agoraSettings.extraButtons = mutableListOf(extraButton)
+```
+
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/button-layout.png?token=AHKSCQMC34IR2TW2LBRTMLLASJKHS" alt="Agora Android UIKit Button Layout"/>
+</p>
+
+This code adds a button with an image of Star `android.R.drawable.star_off`. It is added to the end of the button collection, adopting the same style as the other buttons in the collection.
+
+You can add a bit of functionality to the button in the exact same way you would any other button, by using clickAction:
+
+```kotlin
+val agoraSettings = AgoraSettings()
+
+val extraButton = AgoraButton(this)
+extraButton.clickAction = {
+  it.isSelected = !it.isSelected
+  extraButton.setImageResource(if (it.isSelected) android.R.drawable.star_on else android.R.drawable.star_off)
+  it.background.setTint(if (it.isSelected) Color.GREEN else Color.GRAY)
+}
+extraButton.setImageResource(android.R.drawable.star_off)
+
+agoraSettings.extraButtons = mutableListOf(extraButton)
+
+return agoraSettings
+```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Meherdeep/Agora-Android-UiKit-Toolkit/main/extra-button.gif?token=AHKSCQLFGDT4JLE54PXEX2LASJKOE" alt="Click Action on a Button"/>
+</p>
+
+
+Since the buttons are being added to a set of existing buttons,I advise not to try to customise these buttons too much, to avoid the risk of the design falling apart. If you wish to add completely custom buttons, the best way is to add them on top of the AgoraVideoViewer object and set the enabledButtons setting to an empty set.
+
+## Selecting a Default Layout
+
+You may want to style your video view in a form of Grid or Floating. You can use the Style method for that. To use a Grid layout, you must set a style to the AgoraVideoViewer class. 
+
+```kotlin
+agView = AgoraVideoViewer(
+  this, AgoraConnectionData("my-app-id")
+)
+agView!!.style = AgoraVideoViewer.Style.GRID
+```
+
+You can similarly create a Floating view like this: 
+
+```kotlin
+agView = AgoraVideoViewer(
+  this, AgoraConnectionData("my-app-id")
+)
+agView!!.style = AgoraVideoViewer.Style.FLOATING
+```
+
+## AgoraSingleVideoView
+
+As well as displaying all the video views together, you may want to place and organise them independently, this is possible with AgoraSingleVideoView.
+
+This is the same way that AgoraVideoViewer displays the boxes, but if you were to create the views yourself for a remote user, you can do so like this:
+
+```kotlin
+override fun onJoinChannelSuccess(channel: String?, uid: Int, elapsed: Int) {
+  super.onJoinChannelSuccess(channel, uid, elapsed)
+  val vidView = AgoraSingleVideoView(this.context, 0, Color.BLUE)
+  // agoraEngine is a reference to your active RtcEngine
+  agoraEngine.setupLocalVideo(vidView.canvas)
+  // position the vidView in your scene...
+}
+```
+
+The documentation for AgoraSingleVideoView can be found [here](https://agoraio-community.github.io/Android-UIKit/agorauikit_android/io.agora.agorauikit_android/-agora-single-video-view/index.html)
