@@ -18,6 +18,6 @@ When setting up your own streaming application with Agora, a few technical steps
 - Automatically fetch token if provided token server base URL
 
 ## See more:
-- [Setup](https://github.com/AgoraIO-Community/Android-UIKit/wiki/Setup)
+- [Installation](https://github.com/AgoraIO-Community/Android-UIKit/wiki/Installation)
 - [Examples](https://github.com/AgoraIO-Community/Android-UIKit/wiki/Examples)
 - [Guide](https://github.com/AgoraIO-Community/Android-UIKit/wiki/Guide)
