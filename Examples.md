@@ -26,6 +26,59 @@ Then finally, join a channel, and let AgoraVideoViewer figure everything else ou
 agView.join("test")
 ```
 
+# Using Android UIKit with Java
+
+To use the Android UIKit with Java make sure that you're using the latest version of the Agora Android UIKit. 
+
+```java
+    private AgoraVideoViewer agView = null;
+    private AgoraSettings agSettings = new AgoraSettings();
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        agSettings.setTokenURL("https://my-token-server.com");
+
+        try {
+            agView = new AgoraVideoViewer(this,
+                    new AgoraConnectionData("my-app-id"),
+                    AgoraVideoViewer.Style.FLOATING,
+                    agSettings);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        FrameLayout.LayoutParams set;
+        set = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+
+        this.addContentView(agView, set);
+
+        if ( requestPermission(AgoraVideoViewer.Companion, this) ) {
+            agView.join("test", true, Constants.CLIENT_ROLE_BROADCASTER);
+        } else {
+            Button button = new Button(this);
+            button.setText("Allow Camera and Microphone, then click here");
+            button.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    // When the button is clicked, check permissions again and join channel
+                    // if permissions are granted.
+                    if ( requestPermission(AgoraVideoViewer.Companion, view.getContext() ) ) {
+                        button.setVisibility(View.INVISIBLE);
+                        agView.join("test", true, Constants.CLIENT_ROLE_BROADCASTER);
+                    }
+                }
+            });
+
+            this.addContentView(
+                    button,
+                    new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 300)
+            );
+        }
+    }
+```
+
 # Setting Custom Properties
 
 This is an example of a few properties being assigned, and then applied to Agora UIKit:
